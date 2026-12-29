@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悦伴一日陪 · 快乐相伴，让每一天更精彩</title>
+  <meta name="description" content="悦伴一日陪：正规经营、休闲娱乐、贴心陪伴。提供娱乐项目、半天单、包天单、甜蜜包天单、一日女友单等陪伴服务，官方客服QQ 3318588073。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <style>
+    /* ============ 设计令牌 ============ */
+    :root {
+      --paper: oklch(97.2% 0.018 68);
+      --paper-deep: oklch(93.8% 0.032 65);
+      --surface: oklch(99.4% 0.008 75);
+      --ink: oklch(31% 0.048 34);
+      --ink-soft: oklch(48% 0.038 34);
+      --ink-muted: oklch(58% 0.03 38);
+      --coral: oklch(64% 0.19 18);
+      --coral-deep: oklch(53% 0.19 18);
+      --coral-soft: oklch(93% 0.045 22);
+      --amber: oklch(78% 0.14 72);
+      --amber-soft: oklch(95% 0.055 80);
+      --butter: oklch(88% 0.11 88);
+      --mint: oklch(68% 0.11 155);
+      --mint-soft: oklch(94% 0.035 155);
+      --border: oklch(85% 0.05 58);
+      --shadow-warm: 0 6px 0 oklch(84% 0.07 48), 0 14px 28px -14px oklch(45% 0.09 30 / 0.28);
+      --shadow-lift: 0 10px 0 oklch(82% 0.08 45), 0 22px 36px -16px oklch(45% 0.09 30 / 0.32);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --font-display: "ZCOOL KuaiLe", "YouYuan", "幼圆", "STYuanti", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-body: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+      --maxw: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 8%, oklch(94% 0.06 30 / 0.75) 0, transparent 26%),
+        radial-gradient(circle at 88% 18%, oklch(95% 0.07 85 / 0.7) 0, transparent 24%),
+        radial-gradient(circle at 50% 96%, oklch(94% 0.055 20 / 0.45) 0, transparent 30%),
+        radial-gradient(oklch(82% 0.05 45 / 0.4) 1px, transparent 1px);
+      background-size: auto, auto, auto, 22px 22px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .wrap { width: min(var(--maxw), calc(100% - 40px)); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ============ 顶部滚动公告条 ============ */
+    .ticker {
+      background: var(--coral-deep);
+      color: oklch(98% 0.01 70);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      border-bottom: 3px solid var(--amber);
+    }
+    .ticker-track {
+      display: flex;
+      gap: 44px;
+      width: max-content;
+      padding: 8px 0;
+      animation: ticker 34s linear infinite;
+    }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .ticker-track i { font-style: normal; color: var(--butter); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* ============ 导航栏 ============ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: oklch(98.5% 0.012 70 / 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px dashed var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      background: var(--coral);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--amber);
+      transform: rotate(-6deg);
+    }
+    .brand-mark svg { width: 28px; height: 28px; transform: rotate(6deg); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.12em; margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: var(--coral-soft); color: var(--coral-deep); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* ============ 通用按钮 ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      transition: transform 0.16s cubic-bezier(0.25,1,0.5,1), box-shadow 0.16s, background 0.16s;
+      box-shadow: 0 4px 0 var(--ink);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+    .btn-primary { background: var(--coral); color: oklch(99% 0.01 70); }
+    .btn-primary:hover { background: var(--coral-deep); }
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-amber:hover { background: var(--butter); }
+    .btn-ghost { background: var(--surface); color: var(--ink); }
+    .btn-ghost:hover { background: var(--amber-soft); }
+    .btn-sm { min-height: 38px; padding: 7px 14px; font-size: 13.5px; box-shadow: 0 3px 0 var(--ink); }
+    .btn-sm:hover { box-shadow: 0 5px 0 var(--ink); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ============ 区块标题 ============ */
+    section { position: relative; padding: 76px 0; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+    .sec-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--coral-deep);
+      background: var(--coral-soft);
+      border: 2px solid var(--coral);
+      border-radius: 999px;
+      padding: 3px 14px;
+      margin-bottom: 12px;
+      transform: rotate(-1.5deg);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.4vw, 46px);
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: 0.02em;
+      text-shadow: 2px 2px 0 var(--butter);
+    }
+    .sec-desc { margin: 10px 0 0; color: var(--ink-soft); max-width: 56ch; font-size: 15px; }
+    .sec-note {
+      font-size: 13px; color: var(--ink-soft);
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 9px 15px;
+    }
+
+    /* ============ Hero ============ */
+    .hero { padding: 58px 0 72px; overflow: hidden; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--mint-soft);
+      border: 2px solid var(--mint);
+      color: oklch(38% 0.08 155);
+      font-weight: 700; font-size: 13px;
+      padding: 5px 14px; border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: 1.06;
+      margin: 0;
+      letter-spacing: 0.02em;
+      color: var(--coral-deep);
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 5px 6px 0 var(--amber);
+    }
+    .hero-slogan {
+      display: inline-block;
+      margin: 20px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.3vw, 24px);
+      background: var(--coral);
+      color: oklch(99% 0.01 70);
+      padding: 6px 22px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      transform: rotate(-1.5deg);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    .hero-lead { margin: 24px 0 0; font-size: 16px; color: var(--ink-soft); max-width: 50ch; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 13.5px; font-weight: 600;
+      box-shadow: 2px 2px 0 var(--paper-deep);
+    }
+    .trust-pill svg { width: 17px; height: 17px; color: var(--coral); }
+
+    /* Hero 右侧票根插画 */
+    .hero-visual { position: relative; padding: 12px 6px 20px; }
+    .hero-deco { position: absolute; pointer-events: none; }
+    .deco-popcorn { top: -8px; right: 8px; width: 74px; animation: floaty 5s ease-in-out infinite; }
+    .deco-reel { bottom: 4px; left: -18px; width: 90px; animation: floaty 6s ease-in-out infinite reverse; }
+    .deco-heart { top: 42%; left: -16px; width: 40px; animation: floaty 4.2s ease-in-out infinite; }
+    @keyframes floaty { 50% { transform: translateY(-10px) rotate(4deg); } }
+    .ticket-hero {
+      position: relative;
+      background: linear-gradient(160deg, oklch(97% 0.045 65), oklch(94% 0.07 45));
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-lift);
+      transform: rotate(1.4deg);
+    }
+    .ticket-hero::after {
+      content: "";
+      position: absolute; inset: 8px;
+      border: 2px dashed oklch(78% 0.1 40);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .th-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .th-chip {
+      font-family: var(--font-display); font-size: 14px;
+      background: var(--amber); border: 2px solid var(--ink);
+      border-radius: 999px; padding: 3px 13px;
+    }
+    .th-no { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--ink-soft); }
+    .th-art {
+      position: relative; z-index: 1;
+      margin: 18px 0 10px;
+      background: oklch(98% 0.025 70);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 22px 18px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      overflow: hidden;
+    }
+    .th-art::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, oklch(94% 0.08 25), transparent 55%);
+    }
+    .th-art-title { position: relative; z-index: 1; }
+    .th-art-title strong { display: block; font-family: var(--font-display); font-size: 30px; color: var(--coral-deep); line-height: 1.2; }
+    .th-art-title span { font-size: 13px; color: var(--ink-soft); }
+    .th-art-icon { position: relative; z-index: 1; width: 120px; flex-shrink: 0; }
+    .th-divider { position: relative; z-index: 1; border-top: 2.5px dashed oklch(76% 0.08 45); margin: 14px 0; }
+    .th-list { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 13.5px; }
+    .th-list div { display: flex; align-items: center; gap: 6px; }
+    .th-list b { color: var(--coral-deep); }
+    .th-foot { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; margin-top: 16px; }
+    .th-price { font-family: var(--font-display); color: var(--coral-deep); font-size: 38px; line-height: 1; }
+    .th-price small { font-size: 16px; margin-right: 2px; }
+    .th-stamp {
+      width: 74px; height: 74px; border-radius: 50%;
+      border: 3px dashed var(--coral);
+      display: grid; place-items: center; text-align: center;
+      font-family: var(--font-display); font-size: 14px; line-height: 1.15;
+      color: var(--coral-deep);
+      transform: rotate(-14deg);
+    }
+
+    /* ============ 下单服务 ============ */
+    .order-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
+    .filter-tab {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 700; font-size: 14px;
+      color: var(--ink-soft);
+      transition: all 0.18s;
+      box-shadow: 0 3px 0 var(--paper-deep);
+    }
+    .filter-tab:hover { border-color: var(--coral); color: var(--coral-deep); }
+    .filter-tab[aria-pressed="true"] {
+      background: var(--coral); color: oklch(99% 0.01 70);
+      border-color: var(--ink); box-shadow: 0 3px 0 var(--ink);
+    }
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .pkg {
+      position: relative;
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.22s cubic-bezier(0.25,1,0.5,1), box-shadow 0.22s;
+    }
+    .pkg:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
+    .pkg[hidden] { display: none; }
+    .pkg-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 18px 14px;
+      background: var(--pkg-tint, var(--amber-soft));
+      border-bottom: 2.5px dashed var(--ink);
+    }
+    .pkg-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      display: grid; place-items: center;
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: rotate(-4deg);
+    }
+    .pkg-icon svg { width: 32px; height: 32px; }
+    .pkg-cat {
+      font-family: var(--font-display);
+      font-size: 13px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 11px;
+      transform: rotate(2deg);
+    }
+    .pkg-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--coral); color: oklch(99% 0.01 70);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 3px 10px; border-radius: 999px;
+      border: 2px solid var(--ink);
+      transform: rotate(6deg);
+      z-index: 2;
+    }
+    .pkg-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .pkg-name { font-family: var(--font-display); font-size: 26px; margin: 0 0 4px; line-height: 1.2; }
+    .pkg-time { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+    .pkg-time svg { width: 15px; height: 15px; color: var(--coral); }
+    .pkg-price-row { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 12px; }
+    .pkg-price { font-family: var(--font-display); font-size: 42px; line-height: 1; color: var(--coral-deep); }
+    .pkg-price small { font-size: 20px; margin-right: 1px; }
+    .pkg-unit { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+    .pkg-items { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 7px; font-size: 14px; }
+    .pkg-items li { display: flex; align-items: flex-start; gap: 8px; }
+    .pkg-items li::before {
+      content: "✓"; flex-shrink: 0;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: var(--mint-soft); border: 1.5px solid var(--mint);
+      color: oklch(36% 0.09 155); font-size: 12px; font-weight: 900;
+      display: grid; place-items: center; line-height: 1;
+      margin-top: 2px;
+    }
+    .pkg-tip {
+      margin-top: auto;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 8px 11px;
+    }
+    .pkg-cta { margin-top: 16px; width: 100%; }
+
+    /* 下单须知 */
+    .rules-panel {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-warm);
+      overflow: hidden;
+    }
+    .rules-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 15px 22px;
+      background: var(--amber-soft);
+      border-bottom: 2.5px dashed var(--ink);
+    }
+    .rules-bar h3 { font-family: var(--font-display); font-size: 21px; margin: 0; }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; }
+    .rule-item { padding: 18px 22px; border-right: 2px dashed var(--border); }
+    .rule-item:last-child { border-right: 0; }
+    .rule-num {
+      font-family: var(--font-display); font-size: 13px; color: var(--coral-deep);
+      display: inline-block; background: var(--coral-soft); border-radius: 999px;
+      padding: 1px 10px; margin-bottom: 8px;
+    }
+    .rule-item strong { display: block; font-size: 15px; margin-bottom: 3px; }
+    .rule-item p { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+    .flow-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 14px 22px;
+      background: var(--paper);
+      border-top: 2.5px dashed var(--ink);
+      font-size: 13.5px; font-weight: 700;
+    }
+    .flow-step { display: inline-flex; align-items: center; gap: 7px; }
+    .flow-step span {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--coral); color: oklch(99% 0.01 70);
+      display: grid; place-items: center; font-size: 12px;
+    }
+    .flow-arrow { color: var(--coral); font-size: 18px; }
+
+    /* ============ 限时活动 ============ */
+    .promo-section { background: linear-gradient(180deg, transparent, oklch(95% 0.055 35 / 0.65) 22%, oklch(95% 0.055 35 / 0.65) 78%, transparent); }
+    .countdown {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--coral-deep);
+      color: oklch(99% 0.01 70);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 14px; font-weight: 700;
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    .countdown b { font-family: var(--font-display); font-size: 18px; color: var(--butter); font-variant-numeric: tabular-nums; }
+    .promo-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }
+    .promo-cards { display: grid; gap: 16px; }
+    .promo-card {
+      position: relative;
+      display: flex; align-items: center; gap: 18px;
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-warm);
+      overflow: hidden;
+    }
+    .promo-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+      background: var(--promo-color, var(--coral));
+    }
+    .promo-emoji {
+      width: 58px; height: 58px; flex-shrink: 0;
+      border-radius: 16px; display: grid; place-items: center;
+      background: var(--prompt-bg, var(--coral-soft));
+      border: 2px solid var(--ink);
+      font-size: 28px;
+    }
+    .promo-info { flex: 1; min-width: 0; }
+    .promo-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--coral-deep); background: var(--coral-soft);
+      border-radius: 999px; padding: 2px 9px; margin-bottom: 5px;
+    }
+    .promo-info h3 { font-family: var(--font-display); font-size: 21px; margin: 0 0 3px; line-height: 1.25; }
+    .promo-info p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+    .promo-cta { flex-shrink: 0; }
+
+    .recruit-card {
+      position: relative;
+      background: var(--coral-deep);
+      color: oklch(99% 0.01 70);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-lift);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .recruit-card::after {
+      content: ""; position: absolute; right: -30px; bottom: -30px;
+      width: 150px; height: 150px; border-radius: 50%;
+      background: oklch(70% 0.15 25 / 0.35);
+      pointer-events: none;
+    }
+    .recruit-kicker {
+      align-self: flex-start;
+      font-family: var(--font-display); font-size: 13px;
+      background: var(--amber); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 999px;
+      padding: 2px 12px; margin-bottom: 14px;
+      transform: rotate(-3deg);
+    }
+    .recruit-card h3 { font-family: var(--font-display); font-size: 29px; margin: 0 0 8px; line-height: 1.2; }
+    .recruit-card > p { margin: 0 0 18px; font-size: 14px; color: oklch(94% 0.03 40); }
+    .recruit-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; position: relative; z-index: 1; }
+    .recruit-list li { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+    .recruit-list li::before { content: "✦"; color: var(--butter); font-size: 16px; }
+    .recruit-card .btn { margin-top: auto; position: relative; z-index: 1; border-color: var(--ink); }
+    .promo-foot {
+      margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-size: 12.5px; color: var(--ink-muted);
+    }
+
+    /* ============ 服务反馈 ============ */
+    .feedback-tabs { display: inline-flex; gap: 6px; background: var(--paper-deep); border: 2px solid var(--ink); border-radius: 999px; padding: 5px; margin-bottom: 26px; }
+    .fb-tab {
+      border: 0; background: transparent; border-radius: 999px;
+      padding: 9px 20px; font-weight: 700; font-size: 14.5px; color: var(--ink-soft);
+      transition: all 0.18s;
+    }
+    .fb-tab[aria-selected="true"] { background: var(--coral); color: oklch(99% 0.01 70); box-shadow: 0 2px 0 var(--ink); }
+    .feedback-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: start; }
+    .fb-form-card, .fb-wall {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-warm);
+      padding: 24px;
+    }
+    .fb-form-card h3, .fb-wall h3 { font-family: var(--font-display); font-size: 23px; margin: 0 0 4px; }
+    .fb-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 18px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="date"], .field select, .field textarea {
+      width: 100%;
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--coral); background: var(--surface); outline: none; }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stars { display: flex; gap: 6px; align-items: center; }
+    .star-btn {
+      border: 0; background: transparent; padding: 3px;
+      font-size: 28px; line-height: 1;
+      color: oklch(82% 0.04 60);
+      transition: transform 0.14s, color 0.14s;
+    }
+    .star-btn:hover { transform: scale(1.15); }
+    .star-btn.on { color: var(--amber); text-shadow: 0 2px 0 oklch(65% 0.12 65); }
+    .star-text { font-size: 13px; color: var(--ink-soft); margin-left: 6px; }
+    .tag-pool { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-chip {
+      border: 2px solid var(--border); background: var(--paper);
+      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600;
+      color: var(--ink-soft); transition: all 0.16s;
+    }
+    .tag-chip:hover { border-color: var(--coral); }
+    .tag-chip[aria-pressed="true"] { background: var(--coral-soft); border-color: var(--coral); color: var(--coral-deep); }
+    .consent { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--ink-soft); margin: 4px 0 16px; }
+    .consent input { margin-top: 3px; accent-color: var(--coral); width: 16px; height: 16px; flex-shrink: 0; }
+    .fb-wall-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .fb-wall-head h3 { margin: 0; }
+    .fb-count { font-size: 12px; font-weight: 700; color: var(--coral-deep); background: var(--coral-soft); border-radius: 999px; padding: 3px 11px; }
+    .fb-list { display: grid; gap: 13px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+    .fb-list::-webkit-scrollbar { width: 6px; }
+    .fb-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .fb-item { background: var(--paper); border: 2px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .fb-item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .fb-who { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; }
+    .fb-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--amber-soft); border: 2px solid var(--ink);
+      display: grid; place-items: center; font-family: var(--font-display); font-size: 15px;
+    }
+    .fb-stars { color: var(--amber); font-size: 15px; letter-spacing: 1px; }
+    .fb-date { font-size: 12px; color: var(--ink-muted); }
+    .fb-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+    .fb-tags span { font-size: 11px; background: var(--coral-soft); color: var(--coral-deep); border-radius: 999px; padding: 2px 8px; font-weight: 600; }
+    .fb-text { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+    .fb-demo { font-size: 10.5px; color: var(--ink-muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; margin-left: 5px; }
+
+    /* ============ 联系客服 ============ */
+    .contact-section { padding-bottom: 90px; }
+    .contact-card {
+      display: grid; grid-template-columns: 1fr 0.95fr; gap: 30px; align-items: center;
+      background: linear-gradient(135deg, var(--coral-soft), var(--amber-soft));
+      border: 3px solid var(--ink);
+      border-radius: 30px;
+      padding: 36px;
+      box-shadow: var(--shadow-lift);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::before {
+      content: ""; position: absolute; inset: 10px;
+      border: 2px dashed oklch(76% 0.1 35);
+      border-radius: 22px; pointer-events: none;
+    }
+    .contact-left, .contact-right { position: relative; z-index: 1; }
+    .contact-left h2 { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 40px); margin: 0 0 8px; line-height: 1.2; }
+    .contact-left p { margin: 0 0 20px; color: var(--ink-soft); font-size: 14.5px; max-width: 44ch; }
+    .qq-box {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    .qq-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-muted); }
+    .qq-number { font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); color: var(--coral-deep); line-height: 1.25; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+    .contact-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-right { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 20px; padding: 20px 22px; }
+    .contact-right h3 { font-family: var(--font-display); font-size: 20px; margin: 0 0 12px; }
+    .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+    .step-list li { display: flex; gap: 11px; align-items: flex-start; font-size: 13.5px; }
+    .step-no {
+      width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
+      background: var(--amber); border: 2px solid var(--ink);
+      display: grid; place-items: center; font-family: var(--font-display); font-size: 13px;
+    }
+    .step-list strong { display: block; }
+    .step-list span { color: var(--ink-soft); font-size: 12.5px; }
+    .anti-fraud {
+      margin-top: 16px; padding-top: 13px; border-top: 2px dashed var(--border);
+      font-size: 12.5px; color: var(--coral-deep); font-weight: 700;
+    }
+
+    /* ============ 页脚 ============ */
+    .site-footer {
+      background: var(--ink);
+      color: oklch(94% 0.015 65);
+      padding: 38px 0 30px;
+      border-top: 6px solid var(--coral);
+    }
+    .footer-grid { display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+    .footer-brand { font-family: var(--font-display); font-size: 28px; color: var(--butter); margin-bottom: 8px; }
+    .footer-compliance {
+      max-width: 62ch; font-size: 12.5px; line-height: 1.8; color: oklch(88% 0.02 60);
+      background: oklch(38% 0.035 34);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    .footer-links a:hover { color: var(--butter); }
+    .footer-bottom {
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid oklch(45% 0.03 35);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12px; color: oklch(78% 0.02 60);
+    }
+
+    /* ============ 悬浮客服 ============ */
+    .float-qq {
+      position: fixed; right: 20px; bottom: 20px; z-index: 45;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--coral); color: oklch(99% 0.01 70);
+      border: 2.5px solid var(--ink); border-radius: 999px;
+      padding: 11px 18px; font-weight: 800; font-size: 14px;
+      box-shadow: 0 5px 0 var(--ink), 0 12px 22px -8px oklch(35% 0.1 25 / 0.45);
+      transition: transform 0.16s;
+    }
+    .float-qq:hover { transform: translateY(-3px); }
+    .float-qq:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+    .float-qq svg { width: 20px; height: 20px; }
+
+    /* ============ 弹窗 ============ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: oklch(25% 0.04 30 / 0.6);
+      display: grid; place-items: center;
+      padding: 18px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      width: min(560px, 100%);
+      max-height: min(88vh, 820px);
+      overflow-y: auto;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 0 16px 0 var(--ink), 0 30px 60px -20px oklch(20% 0.06 25 / 0.5);
+      padding: 26px;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.25s cubic-bezier(0.25,1,0.5,1);
+    }
+    .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .modal-head h3 { font-family: var(--font-display); font-size: 26px; margin: 0; }
+    .modal-head p { margin: 3px 0 0; font-size: 13px; color: var(--ink-soft); }
+    .modal-close {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 2px solid var(--ink); border-radius: 50%;
+      background: var(--surface); font-size: 20px; font-weight: 700; line-height: 1;
+      display: grid; place-items: center;
+    }
+    .modal-close:hover { background: var(--coral-soft); }
+    .order-result {
+      background: var(--surface);
+      border: 2.5px dashed var(--coral);
+      border-radius: 16px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 13.5px;
+      line-height: 1.75;
+      margin: 0 0 16px;
+    }
+    .record-item {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .record-item pre { margin: 8px 0 10px; white-space: pre-wrap; font-family: inherit; font-size: 12.5px; color: var(--ink-soft); }
+    .record-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; }
+    .record-del { border: 0; background: transparent; color: var(--coral-deep); font-size: 12px; text-decoration: underline; }
+    .empty-state { text-align: center; padding: 26px 12px; color: var(--ink-soft); font-size: 14px; }
+    .empty-state div { font-size: 36px; margin-bottom: 8px; }
+
+    /* ============ Toast ============ */
+    .toast-wrap { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 200; display: grid; gap: 8px; pointer-events: none; }
+    .toast {
+      background: var(--ink); color: oklch(99% 0.01 70);
+      border: 2px solid var(--amber);
+      border-radius: 999px;
+      padding: 10px 20px; font-size: 14px; font-weight: 700;
+      box-shadow: 0 8px 22px -8px oklch(20% 0.05 20 / 0.6);
+      animation: toastIn 0.25s cubic-bezier(0.25,1,0.5,1);
+    }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } }
+
+    /* ============ 响应式 ============ */
+    @media (max-width: 960px) {
+      .hero-grid, .promo-layout, .feedback-layout, .contact-card { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 480px; margin-inline: auto; }
+      .nav-links { display: none; }
+      .nav-inner { min-height: 66px; }
+      .mobile-nav {
+        display: flex !important;
+        gap: 4px; overflow-x: auto;
+        padding: 0 20px 12px;
+        scrollbar-width: none;
+      }
+      .mobile-nav::-webkit-scrollbar { display: none; }
+      .mobile-nav a { white-space: nowrap; padding: 6px 13px; border: 1.5px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 700; }
+      .recruit-card { min-height: auto; }
+      section { padding: 58px 0; }
+    }
+    .mobile-nav { display: none; }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand-name { font-size: 20px; }
+      .brand-sub { display: none; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav-actions .btn-ghost { display: none; }
+      .hero { padding-top: 36px; }
+      .hero-title { -webkit-text-stroke: 1.5px var(--ink); }
+      .ticket-hero { padding: 18px; }
+      .th-art-title strong { font-size: 24px; }
+      .th-art-icon { width: 90px; }
+      .field-row { grid-template-columns: 1fr; }
+      .promo-card { flex-wrap: wrap; }
+      .promo-cta { width: 100%; }
+      .promo-cta .btn { width: 100%; }
+      .contact-card { padding: 24px 18px; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule-item { border-right: 0; border-bottom: 2px dashed var(--border); }
+      .rule-item:last-child { border-bottom: 0; }
+      .float-qq span { display: none; }
+      .float-qq { padding: 12px; }
+      .modal { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部滚动公告 -->
+  <div class="ticker" aria-label="公告">
+    <div class="ticker-track" id="tickerTrack">
+      <span><i>♥</i> 悦伴一日陪 · 正规经营 · 休闲娱乐 · 贴心陪伴</span>
+      <span><i>★</i> 快乐相伴，让每一天更精彩</span>
+      <span><i>☎</i> 官方唯一客服 QQ：3318588073</span>
+      <span><i>✓</i> 严禁涉黄及一切违法乱纪行为，陪陪有权提前结束服务</span>
+      <span><i>♥</i> 悦伴一日陪 · 正规经营 · 休闲娱乐 · 贴心陪伴</span>
+      <span><i>★</i> 快乐相伴，让每一天更精彩</span>
+      <span><i>☎</i> 官方唯一客服 QQ：3318588073</span>
+      <span><i>✓</i> 严禁涉黄及一切违法乱纪行为，陪陪有权提前结束服务</span>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="悦伴一日陪首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24v18H4z" fill="#FFF6E5" stroke="#3D2620" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 12h24M10 8l3 4M17 8l3 4M24 8l3 4" stroke="#3D2620" stroke-width="2"/><circle cx="12" cy="19" r="2.6" fill="#FF6B8B"/><path d="M17 18l6 3-6 3z" fill="#FFC94A" stroke="#3D2620" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">悦伴一日陪</span>
+          <span class="brand-sub">YUEBAN · DAY COMPANION</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#order">下单服务</a>
+        <a href="#promo">限时活动</a>
+        <a href="#feedback">服务反馈</a>
+        <a href="#contact">联系客服</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="openRecords">我的预约</button>
+        <a class="btn btn-primary btn-sm" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.8 1.5 5.3 3.8 6.9L5 22l3.7-1.6c1 .3 2.1.4 3.3.4 5.5 0 10-3.9 10-8.8S17.5 3 12 3z" fill="currentColor"/><path d="M8.5 9h7M8.5 12.5h4.5" stroke="#FF6B8B" stroke-width="1.8" stroke-linecap="round"/></svg>
+          加QQ下单
+        </a>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a href="#order">下单服务</a><a href="#promo">限时活动</a><a href="#feedback">服务反馈</a><a href="#contact">联系客服</a><a href="#rules">下单须知</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-badge"><span class="dot"></span> 正规经营 · 不干违法乱纪的事</div>
+          <h1 class="hero-title">悦伴一日陪</h1>
+          <div class="hero-slogan">快乐相伴，让每一天更精彩 ♥</div>
+          <p class="hero-lead">吃饭、看电影、牵手逛街、买东西……按你喜欢的娱乐项目挑一份陪伴时光。价格透明、规则清楚，官方客服全程对接，轻松开启愉快的一天。</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#order">立即挑选套餐
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-amber" href="#promo">看看限时活动</a>
+          </div>
+          <div class="hero-trust">
+            <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none"><path d="m12 2 8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-4z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#FFF6E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 正规可靠 · 服务贴心</span>
+            <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> 灵活安排 · 多种套餐</span>
+            <span class="trust-pill"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v12H4z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 7V5h8v2M4 12h16" stroke="currentColor" stroke-width="2"/></svg> 明码标价 · 无隐形消费</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- 装饰 SVG -->
+          <svg class="hero-deco deco-popcorn" viewBox="0 0 80 90" fill="none" aria-hidden="true">
+            <path d="M18 38c-4-8 3-14 9-11 1-9 12-11 16-4 7-6 16 0 14 8 7 2 7 11 1 14H20c-6-1-7-8-2-11z" fill="#FFF3D6" stroke="#3D2620" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M16 48h48l-6 36H22l-6-36z" fill="#FF6B8B" stroke="#3D2620" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M28 48v36M40 48v36M52 48v36" stroke="#FFF3D6" stroke-width="5"/>
+            <path d="M16 48h48l-6 36H22l-6-36z" fill="none" stroke="#3D2620" stroke-width="2.5"/>
+          </svg>
+          <svg class="hero-deco deco-reel" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="#3D2620" stroke="#3D2620" stroke-width="3"/>
+            <circle cx="50" cy="50" r="33" fill="#FFC94A"/>
+            <circle cx="50" cy="24" r="8" fill="#3D2620"/><circle cx="73" cy="42" r="8" fill="#3D2620"/>
+            <circle cx="64" cy="70" r="8" fill="#3D2620"/><circle cx="36" cy="70" r="8" fill="#3D2620"/>
+            <circle cx="27" cy="42" r="8" fill="#3D2620"/><circle cx="50" cy="50" r="8" fill="#FF6B8B" stroke="#3D2620" stroke-width="2"/>
+          </svg>
+          <svg class="hero-deco deco-heart" viewBox="0 0 48 44" fill="none" aria-hidden="true">
+            <path d="M24 40S4 27 4 14C4 7 9 3 15 3c4 0 7 2 9 5 2-3 5-5 9-5 6 0 11 4 11 11 0 13-20 26-20 26z" fill="#FF6B8B" stroke="#3D2620" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="ticket-hero" aria-label="套餐票根示意">
+            <div class="th-top">
+              <span class="th-chip">✦ 今日陪伴票根</span>
+              <span class="th-no">NO. 2026 · YB</span>
+            </div>
+            <div class="th-art">
+              <div class="th-art-title">
+                <strong>一日女友单</strong>
+                <span>09:00 — 21:00 · 市区内</span>
+              </div>
+              <svg class="th-art-icon" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                <path d="M8 26h104v60H8z" fill="#FF6B8B" stroke="#3D2620" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M8 39h104M28 26l8 13M50 26l8 13M72 26l8 13M94 26l8 13" stroke="#3D2620" stroke-width="2.6"/>
+                <circle cx="42" cy="64" r="10" fill="#FFF3D6" stroke="#3D2620" stroke-width="2.5"/>
+                <path d="M64 57l28 9-28 10z" fill="#FFC94A" stroke="#3D2620" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M96 20c3-6 11-7 13-2 2-5 10-4 11 2 1 7-10 13-12 15-3-2-14-8-12-15z" fill="#FF6B8B" stroke="#3D2620" stroke-width="2.4"/>
+              </svg>
+            </div>
+            <div class="th-divider"></div>
+            <div class="th-list">
+              <div><b>✓</b> 牵手逛街</div>
+              <div><b>✓</b> 看电影</div>
+              <div><b>✓</b> 吃饭聊天</div>
+              <div><b>✓</b> 情侣日常</div>
+            </div>
+            <div class="th-foot">
+              <div class="th-price"><small>¥</small>1600</div>
+              <div class="th-stamp">正规<br>陪伴</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下单服务 -->
+    <section id="order">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 · 下单服务</div>
+            <h2 class="sec-title">按娱乐项目，挑一份陪伴</h2>
+            <p class="sec-desc">从 3 小时轻娱乐到一整天专属陪伴，五类套餐对应不同玩法与时长，全部明码标价，选好直接发给客服预约。</p>
+          </div>
+          <div class="sec-note">📌 预约需提前支付 100 元押金；非预约无需押金</div>
+        </div>
+
+        <div class="order-tabs" role="group" aria-label="套餐分类筛选">
+          <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">全部套餐 (5)</button>
+          <button class="filter-tab" type="button" data-filter="light" aria-pressed="false">轻娱乐</button>
+          <button class="filter-tab" type="button" data-filter="half" aria-pressed="false">半天时光</button>
+          <button class="filter-tab" type="button" data-filter="full" aria-pressed="false">全天陪伴</button>
+          <button class="filter-tab" type="button" data-filter="sweet" aria-pressed="false">甜蜜专属</button>
+        </div>
+
+        <div class="package-grid" id="packageGrid">
+          <!-- 娱乐项目 -->
+          <article class="pkg" data-cat="light" style="--pkg-tint: var(--amber-soft)">
+            <div class="pkg-head">
+              <div class="pkg-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none"><rect x="3" y="9" width="30" height="21" rx="3" fill="#FFC94A" stroke="#3D2620" stroke-width="2.2"/><path d="M3 15h30M10 9l3 6M18 9l3 6M26 9l3 6" stroke="#3D2620" stroke-width="2"/><circle cx="13" cy="23" r="2.5" fill="#FF6B8B"/><path d="M20 21l7 3-7 3z" fill="#FFF6E5" stroke="#3D2620" stroke-width="1.6"/></svg>
+              </div>
+              <span class="pkg-cat">轻娱乐</span>
+            </div>
+            <div class="pkg-body">
+              <h3 class="pkg-name">娱乐项目 · 普通单</h3>
+              <span class="pkg-time"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 默认 3 小时</span>
+              <div class="pkg-price-row"><span class="pkg-price"><small>¥</small>200</span><span class="pkg-unit">/ 3小时</span></div>
+              <ul class="pkg-items">
+                <li>吃饭</li><li>看电影</li><li>牵手</li><li>逛街</li><li>买东西</li>
+              </ul>
+              <div class="pkg-tip">想轻松逛一逛、看场电影，选这份最合适。</div>
+              <button class="btn btn-primary pkg-cta" type="button" data-order="娱乐项目·普通单" data-price="200" data-time="默认3小时">选它下单</button>
+            </div>
+          </article>
+
+          <!-- 半天单 -->
+          <article class="pkg" data-cat="half" style="--pkg-tint: var(--coral-soft)">
+            <div class="pkg-head">
+              <div class="pkg-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#FFC94A" stroke="#3D2620" stroke-width="2.2"/><path d="M18 10v8l5 3" stroke="#3D2620" stroke-width="2.4" stroke-linecap="round"/><path d="M6 30h24" stroke="#FF6B8B" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span class="pkg-cat">半天时光</span>
+            </div>
+            <div class="pkg-body">
+              <h3 class="pkg-name">半天单</h3>
+              <span class="pkg-time"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 9:00 — 11:30</span>
+              <div class="pkg-price-row"><span class="pkg-price"><small>¥</small>500</span><span class="pkg-unit">/ 半天</span></div>
+              <ul class="pkg-items">
+                <li>牵手</li><li>逛街</li><li>看电影</li><li>吃饭</li><li>去别的地方玩</li>
+              </ul>
+              <div class="pkg-tip">上午时段灵活安排，玩法更丰富。</div>
+              <button class="btn btn-primary pkg-cta" type="button" data-order="半天单" data-price="500" data-time="9:00—11:30">选它下单</button>
+            </div>
+          </article>
+
+          <!-- 包天单 -->
+          <article class="pkg" data-cat="full" style="--pkg-tint: oklch(93% 0.05 240)">
+            <div class="pkg-head">
+              <div class="pkg-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none"><path d="M7 13h22v16H7z" fill="#FFE0A3" stroke="#3D2620" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 13V9a5 5 0 0 1 10 0" stroke="#3D2620" stroke-width="2.4"/><path d="M7 20h22" stroke="#FF6B8B" stroke-width="2.4"/><path d="M18 20v9" stroke="#3D2620" stroke-width="2"/></svg>
+              </div>
+              <span class="pkg-cat">全天陪伴</span>
+            </div>
+            <div class="pkg-body">
+              <h3 class="pkg-name">包天单</h3>
+              <span class="pkg-time"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 9:00 — 20:00</span>
+              <div class="pkg-price-row"><span class="pkg-price"><small>¥</small>850</span><span class="pkg-unit">/ 全天</span></div>
+              <ul class="pkg-items">
+                <li>牵手逛街</li><li>看电影</li><li>吃饭</li><li>到处逛</li>
+              </ul>
+              <div class="pkg-tip">从早到晚慢慢玩，一整天的轻松陪伴。</div>
+              <button class="btn btn-primary pkg-cta" type="button" data-order="包天单" data-price="850" data-time="9:00—20:00">选它下单</button>
+            </div>
+          </article>
+
+          <!-- 甜蜜包天单 -->
+          <article class="pkg" data-cat="sweet" style="--pkg-tint: var(--coral-soft)">
+            <span class="pkg-badge">人气甜蜜</span>
+            <div class="pkg-head">
+              <div class="pkg-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none"><path d="M8 15h20l-3 16H11L8 15z" fill="#FFF3D6" stroke="#3D2620" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 15c0-4 4-6 7-4 2-3 7-3 9 0 3-2 7 0 6 4H8z" fill="#FF6B8B" stroke="#3D2620" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 7v4" stroke="#3D2620" stroke-width="2.2" stroke-linecap="round"/><circle cx="18" cy="6" r="2" fill="#FFC94A"/></svg>
+              </div>
+              <span class="pkg-cat">甜蜜专属</span>
+            </div>
+            <div class="pkg-body">
+              <h3 class="pkg-name">甜蜜包天单</h3>
+              <span class="pkg-time"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 9:00 — 21:00</span>
+              <div class="pkg-price-row"><span class="pkg-price"><small>¥</small>1000</span><span class="pkg-unit">/ 甜蜜全天</span></div>
+              <ul class="pkg-items">
+                <li>牵手逛街</li><li>看电影</li><li>吃饭</li><li>叫宝宝（老公或甜蜜话）</li><li>亲亲</li>
+              </ul>
+              <div class="pkg-tip">甜度升级，仅限合法合规的情侣日常互动。</div>
+              <button class="btn btn-primary pkg-cta" type="button" data-order="甜蜜包天单" data-price="1000" data-time="9:00—21:00">选它下单</button>
+            </div>
+          </article>
+
+          <!-- 一日女友单 -->
+          <article class="pkg" data-cat="sweet" style="--pkg-tint: var(--amber-soft)">
+            <span class="pkg-badge" style="background: var(--amber); color: var(--ink)">招牌套餐</span>
+            <div class="pkg-head">
+              <div class="pkg-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none"><path d="M24 30c3-8 3-16-2-20-4-3-10-1-11 5-1 5 4 8 4 8s-6 1-8 7h17z" fill="#3D2620"/><circle cx="20" cy="14" r="6" fill="#FFE0C4" stroke="#3D2620" stroke-width="2"/><path d="M14 12c2-5 9-6 12-1" fill="#3D2620"/><path d="M28 8c2-4 7-4 8 0 1-4 6-4 7 0" stroke="#FF6B8B" stroke-width="2" stroke-linecap="round" transform="translate(-8 2) scale(.8)"/></svg>
+              </div>
+              <span class="pkg-cat">甜蜜专属</span>
+            </div>
+            <div class="pkg-body">
+              <h3 class="pkg-name">一日女友单</h3>
+              <span class="pkg-time"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 9:00 — 21:00</span>
+              <div class="pkg-price-row"><span class="pkg-price"><small>¥</small>1600</span><span class="pkg-unit">/ 一日专属</span></div>
+              <ul class="pkg-items">
+                <li>市区内可带陪陪去任何地方</li><li>做情侣做的事</li><li>提前约定行程更顺畅</li>
+              </ul>
+              <div class="pkg-tip">不能出省、不能离开市区；禁止涉黄，不得安排违法乱纪事项。</div>
+              <button class="btn btn-primary pkg-cta" type="button" data-order="一日女友单" data-price="1600" data-time="9:00—21:00">选它下单</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 下单须知 -->
+        <div class="rules-panel" id="rules">
+          <div class="rules-bar">
+            <h3>📋 下单须知 · 请务必先看清</h3>
+            <span style="font-size:13px;color:var(--ink-soft)">与群公告规则保持一致</span>
+          </div>
+          <div class="rules-grid">
+            <div class="rule-item">
+              <span class="rule-num">规则 01</span>
+              <strong>预约押金 100 元</strong>
+              <p>需要预约的提前支付 100 元押金；不是预约的无需交押金。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">规则 02</span>
+              <strong>见面后扫给客服二号</strong>
+              <p>和陪陪见面后，服务费当面扫码支付给客服二号，请勿私下转账。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">规则 03</span>
+              <strong>超 10 公里另付路费</strong>
+              <p>双方距离超过 10 公里需支付相应路费，金额以陪陪实际花费为准。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">规则 04</span>
+              <strong>超出市区按约定时间起算</strong>
+              <p>如约定 9:00—21:00，即便陪陪尚在途中，也按 9:00 开始计算，请预留路程时间。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-num">规则 05</span>
+              <strong>合法合规是底线</strong>
+              <p>一定不能干违法乱纪的事，不得涉黄；如有违规，陪陪有权提前结束订单。</p>
+            </div>
+          </div>
+          <div class="flow-strip">
+            <span class="flow-step"><span>1</span> 选套餐</span><span class="flow-arrow">→</span>
+            <span class="flow-step"><span>2</span> 加官方 QQ 确认档期</span><span class="flow-arrow">→</span>
+            <span class="flow-step"><span>3</span> 预约付 100 押金</span><span class="flow-arrow">→</span>
+            <span class="flow-step"><span>4</span> 见面扫给客服二号</span><span class="flow-arrow">→</span>
+            <span class="flow-step"><span>5</span> 开启愉快陪伴</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 限时活动 -->
+    <section id="promo" class="promo-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 · 限时活动</div>
+            <h2 class="sec-title">限时福利，约伴不孤单</h2>
+            <p class="sec-desc">新客引流与陪陪招募同步进行中：顾客有首单礼，想加入的陪陪也欢迎来聊聊，一起把悦伴热闹起来。</p>
+          </div>
+          <div class="countdown">⏰ 本期活动剩余 <b id="countdown">--:--:--</b></div>
+        </div>
+
+        <div class="promo-layout">
+          <div class="promo-cards">
+            <div class="promo-card" style="--promo-color: var(--coral); --prompt-bg: var(--coral-soft)">
+              <div class="promo-emoji" aria-hidden="true">🎬</div>
+              <div class="promo-info">
+                <span class="promo-tag">新客首单 · 引流特惠</span>
+                <h3>第一次来，首单立减 ¥30</h3>
+                <p>娱乐项目 3 小时 ¥170 起，先认识、再决定，报名时备注「新客首单」。</p>
+              </div>
+              <div class="promo-cta"><button class="btn btn-primary btn-sm" type="button" data-qq-text="你好，我想参加【新客首单立减30】活动，咨询下单～">领券咨询</button></div>
+            </div>
+            <div class="promo-card" style="--promo-color: var(--amber); --prompt-bg: var(--amber-soft)">
+              <div class="promo-emoji" aria-hidden="true">🍿</div>
+              <div class="promo-info">
+                <span class="promo-tag">约伴同行 · 双人成行</span>
+                <h3>带上朋友一起，双人各减 ¥50</h3>
+                <p>两位顾客同时预约同一天，各自享减免，逛街看电影更有意思。</p>
+              </div>
+              <div class="promo-cta"><button class="btn btn-amber btn-sm" type="button" data-qq-text="你好，我想参加【双人同行各减50】活动，咨询预约～">约伴咨询</button></div>
+            </div>
+            <div class="promo-card" style="--promo-color: var(--mint); --prompt-bg: var(--mint-soft)">
+              <div class="promo-emoji" aria-hidden="true">💌</div>
+              <div class="promo-info">
+                <span class="promo-tag">真实评价 · 好评有礼</span>
+                <h3>发一条服务反馈，得 ¥20 下次抵扣</h3>
+                <p>在下方「服务反馈」写下真实体验，截图发给客服即可领取下次抵扣券。</p>
+              </div>
+              <div class="promo-cta"><a class="btn btn-ghost btn-sm" href="#feedback">去写反馈</a></div>
+            </div>
+          </div>
+
+          <aside class="recruit-card">
+            <span class="recruit-kicker">♥ 陪陪招募中</span>
+            <h3>想加入<br>悦伴一日陪？</h3>
+            <p>我们正在扩充陪陪队伍，时间自由、规则清晰、客服统一对接，欢迎感兴趣的小伙伴来聊聊。</p>
+            <ul class="recruit-list">
+              <li>自在排班，按自己的时间接单</li>
+              <li>价格与项目公开透明，沟通不扯皮</li>
+              <li>官方客服对接，收款流程清楚</li>
+              <li>只做合法合规的休闲陪伴</li>
+            </ul>
+            <button class="btn btn-amber" type="button" data-qq-text="你好，我想咨询【加入悦伴一日陪成为陪陪】，请问怎么报名？">申请成为陪陪</button>
+          </aside>
+        </div>
+
+        <div class="promo-foot">
+          <span>* 以上为限时引流活动示意，具体优惠名额与细则以官方客服确认公告为准。</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务反馈 -->
+    <section id="feedback">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 · 服务反馈</div>
+            <h2 class="sec-title">双向评价，彼此更安心</h2>
+            <p class="sec-desc">分「陪陪反馈」与「顾客反馈」两个板块：顾客可以评价陪陪，陪陪也可以反馈顾客，让每一次约定都更舒心。</p>
+          </div>
+          <div class="sec-note">💬 反馈内容请真实、文明，勿泄露个人隐私</div>
+        </div>
+
+        <div class="feedback-tabs" role="tablist" aria-label="反馈类型">
+          <button class="fb-tab" type="button" role="tab" id="tabCompanion" aria-selected="true" aria-controls="feedbackPanel" data-board="companion">陪陪反馈（顾客评价陪陪）</button>
+          <button class="fb-tab" type="button" role="tab" id="tabCustomer" aria-selected="false" aria-controls="feedbackPanel" data-board="customer">顾客反馈（陪陪评价顾客）</button>
+        </div>
+
+        <div class="feedback-layout" id="feedbackPanel">
+          <div class="fb-form-card">
+            <h3 id="formTitle">写下对陪陪的评价</h3>
+            <p class="fb-sub" id="formSub">你的真实反馈，会帮助更多人放心选择。</p>
+            <form id="feedbackForm" novalidate>
+              <div class="field">
+                <label>打分</label>
+                <div class="stars" id="stars" role="group" aria-label="评分">
+                  <button class="star-btn" type="button" data-val="1" aria-label="1星">★</button>
+                  <button class="star-btn" type="button" data-val="2" aria-label="2星">★</button>
+                  <button class="star-btn" type="button" data-val="3" aria-label="3星">★</button>
+                  <button class="star-btn" type="button" data-val="4" aria-label="4星">★</button>
+                  <button class="star-btn" type="button" data-val="5" aria-label="5星">★</button>
+                  <span class="star-text" id="starText">点击星星评分</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>印象标签（可多选）</label>
+                <div class="tag-pool" id="tagPool"></div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fbName">你的昵称 <span style="color:var(--coral)">*</span></label>
+                  <input id="fbName" type="text" maxlength="20" placeholder="例如：小陈老板" required>
+                </div>
+                <div class="field">
+                  <label for="fbDate">服务日期</label>
+                  <input id="fbDate" type="date">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fbText">反馈内容 <span style="color:var(--coral)">*</span></label>
+                <textarea id="fbText" maxlength="300" placeholder="聊聊这次体验：是否准时、沟通是否顺畅、有哪些值得点赞或改进的地方……" required></textarea>
+              </div>
+              <label class="consent">
+                <input type="checkbox" id="fbConsent" required>
+                <span>我确认内容真实、文明友善，不涉及他人隐私或违法违规信息，同意公开展示在留言墙。</span>
+              </label>
+              <button class="btn btn-primary" type="submit" style="width:100%">提交反馈</button>
+            </form>
+          </div>
+
+          <div class="fb-wall">
+            <div class="fb-wall-head">
+              <h3 id="wallTitle">陪陪反馈墙</h3>
+              <span class="fb-count" id="fbCount">0 条</span>
+            </div>
+            <div class="fb-list" id="fbList" aria-live="polite"></div>
+            <p style="margin:14px 0 0;font-size:12px;color:var(--ink-muted)">说明：留言在本机浏览器本地保存，便于预览效果；正式上线后可接入后台同步展示。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系客服 -->
+    <section id="contact" class="contact-section">
+      <div class="wrap">
+        <div class="contact-card">
+          <div class="contact-left">
+            <div class="sec-kicker" style="margin-bottom:14px">04 · 联系客服</div>
+            <h2>官方唯一客服，<br>加 QQ 即可预约 ♥</h2>
+            <p>选好套餐、确认档期、预约押金与见面付款，都在官方 QQ 沟通清楚。请认准下面这个号，别加错啦。</p>
+            <div class="qq-box">
+              <div class="qq-label">官方客服 QQ</div>
+              <div class="qq-number">3318588073</div>
+            </div>
+            <div class="contact-btns">
+              <a class="btn btn-primary" href="https://wpa.qq.com/msgrd?v=3&amp;uin=3318588073&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.8 1.5 5.3 3.8 6.9L5 22l3.7-1.6c1 .3 2.1.4 3.3.4 5.5 0 10-3.9 10-8.8S17.5 3 12 3z" fill="currentColor"/><path d="M8.5 9h7M8.5 12.5h4.5" stroke="#FF6B8B" stroke-width="1.8" stroke-linecap="round"/></svg>
+                一键加 QQ 咨询
+              </a>
+              <button class="btn btn-ghost" type="button" id="copyQQ">复制 QQ 号</button>
+            </div>
+          </div>
+          <div class="contact-right">
+            <h3>预约四步走</h3>
+            <ol class="step-list">
+              <li><span class="step-no">1</span><div><strong>加客服 QQ，报套餐与日期</strong><span>告诉客服想玩的项目、时间段和所在区域</span></div></li>
+              <li><span class="step-no">2</span><div><strong>确认档期与陪陪</strong><span>预约的先付 100 元押金，非预约不用付</span></div></li>
+              <li><span class="step-no">3</span><div><strong>见面扫码支付服务费</strong><span>把钱扫给客服二号，核对套餐与时长</span></div></li>
+              <li><span class="step-no">4</span><div><strong>快乐出发，结束后留个反馈</strong><span>距离超 10 公里的路费按陪陪实际花费结算</span></div></li>
+            </ol>
+            <div class="anti-fraud">⚠️ 防骗提醒：只认官方 QQ 3318588073，服务费当面扫给客服二号，切勿向陌生私人账户转账。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">悦伴一日陪</div>
+          <div class="footer-compliance">正规经营 · 休闲娱乐 · 贴心陪伴。本店仅提供合法合规的日常休闲陪伴服务，严禁涉黄及一切违法乱纪行为；如出现违规事项，陪陪有权提前结束服务。未成年人请勿下单，请共同维护健康、文明的陪伴环境。</div>
+        </div>
+        <div class="footer-links">
+          <a href="#order">下单服务</a>
+          <a href="#rules">下单须知</a>
+          <a href="#promo">限时活动</a>
+          <a href="#feedback">服务反馈</a>
+          <a href="#contact">联系客服 QQ 3318588073</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 悦伴一日陪 · 快乐相伴，让每一天更精彩</span>
+        <span>官方客服 QQ：3318588073</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 悬浮 QQ 按钮 -->
+  <a class="float-qq" href="https://wpa.qq.com/msgrd?v=3&amp;uin=3318588073&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener" aria-label="联系官方QQ客服">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.8 1.5 5.3 3.8 6.9L5 22l3.7-1.6c1 .3 2.1.4 3.3.4 5.5 0 10-3.9 10-8.8S17.5 3 12 3z" fill="currentColor"/><path d="M8.5 9h7M8.5 12.5h4.5" stroke="#FF6B8B" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>QQ 客服</span>
+  </a>
+
+  <!-- 下单弹窗 -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="orderModalTitle">填写预约信息</h3>
+          <p>填好后一键复制，发给官方 QQ 客服 3318588073</p>
+        </div>
+        <button class="modal-close" type="button" data-close="orderModal" aria-label="关闭">×</button>
+      </div>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="oPackage">选择套餐</label>
+          <select id="oPackage" required>
+            <option value="娱乐项目·普通单|200|默认3小时">娱乐项目 · 普通单 — ¥200 / 3小时</option>
+            <option value="半天单|500|9:00—11:30">半天单 — ¥500 / 9:00—11:30</option>
+            <option value="包天单|850|9:00—20:00">包天单 — ¥850 / 9:00—20:00</option>
+            <option value="甜蜜包天单|1000|9:00—21:00">甜蜜包天单 — ¥1000 / 9:00—21:00</option>
+            <option value="一日女友单|1600|9:00—21:00">一日女友单 — ¥1600 / 9:00—21:00</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="oDate">服务日期 <span style="color:var(--coral)">*</span></label>
+            <input id="oDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="oTime">期望时段</label>
+            <input id="oTime" type="text" placeholder="如 9:00 开始">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="oPlace">所在区域 / 约定地点 <span style="color:var(--coral)">*</span></label>
+            <input id="oPlace" type="text" maxlength="60" placeholder="例如：市中心 / XX区" required>
+          </div>
+          <div class="field">
+            <label for="oContact">你的联系方式 <span style="color:var(--coral)">*</span></label>
+            <input id="oContact" type="text" maxlength="40" placeholder="QQ / 微信 / 手机号" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="oNote">备注（想玩的娱乐项目、特殊约定等）</label>
+          <textarea id="oNote" maxlength="200" placeholder="例如：想先吃饭再看电影，逛逛街……" style="min-height:74px"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="oAgree" required>
+          <span>我已阅读并同意「下单须知」与合规声明：所有项目合法合规、不涉黄、不安排违法乱纪事项；预约需预付 100 元押金，见面后服务费扫给客服二号。</span>
+        </label>
+        <button class="btn btn-primary" type="submit" style="width:100%">生成下单信息</button>
+      </form>
+      <div id="orderResultBox" hidden>
+        <p style="font-weight:700;margin:0 0 8px">✅ 下单信息已生成，复制后发给官方客服即可：</p>
+        <div class="order-result" id="orderResultText"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" type="button" id="copyOrderText">复制下单信息</button>
+          <a class="btn btn-amber btn-sm" id="qqOrderLink" href="https://wpa.qq.com/msgrd?v=3&amp;uin=3318588073&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener">打开 QQ 发送</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="newOrderBtn">再填一单</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我的预约弹窗 -->
+  <div class="modal-backdrop" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recordsModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="recordsModalTitle">我的预约记录</h3>
+          <p>保存在本机浏览器，方便复制信息发给客服</p>
+        </div>
+        <button class="modal-close" type="button" data-close="recordsModal" aria-label="关闭">×</button>
+      </div>
+      <div id="recordsList"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      var QQ = '3318588073';
+      var QQ_URL = 'https://wpa.qq.com/msgrd?v=3&uin=' + QQ + '&site=qq&menu=yes';
+      var STORE_ORDER = 'yueban_orders_v1';
+      var STORE_FB = 'yueban_feedback_v1';
+      var STORE_DEADLINE = 'yueban_promo_deadline_v1';
+
+      function $(sel, root) { return (root || document).querySelector(sel); }
+      function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+      function safeGet(key, fallback) {
+        try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+        catch (e) { return fallback; }
+      }
+      function safeSet(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 隐私模式忽略 */ }
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function toast(msg) {
+        var el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        $('#toastWrap').appendChild(el);
+        setTimeout(function () { el.remove(); }, 2800);
+      }
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast(successMsg || '已复制到剪贴板'); })
+            .catch(function () { fallbackCopy(text, successMsg); });
+        } else { fallbackCopy(text, successMsg); }
+      }
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(successMsg || '已复制到剪贴板'); }
+        catch (e) { toast('复制失败，请手动复制'); }
+        ta.remove();
+      }
+      function todayStr() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+      }
+      function openModal(id) { $('#' + id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function closeModal(id) { $('#' + id).classList.remove('open'); document.body.style.overflow = ''; }
+      $$('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(btn.dataset.close); });
+      });
+      $$('.modal-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (e) { if (e.target === bd) closeModal(bd.id); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') $$('.modal-backdrop.open').forEach(function (bd) { closeModal(bd.id); });
+      });
+
+      /* ---------- 套餐筛选 ---------- */
+      $$('.filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var f = tab.dataset.filter;
+          $$('.filter-tab').forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+          $$('.pkg').forEach(function (card) {
+            card.hidden = !(f === 'all' || card.dataset.cat === f);
+          });
+        });
+      });
+
+      /* ---------- 下单弹窗 ---------- */
+      var lastOrderText = '';
+      function openOrderModal(pkgName, price, time) {
+        $('#orderForm').hidden = false;
+        $('#orderResultBox').hidden = true;
+        if (pkgName) {
+          var opts = $$('#oPackage option');
+          for (var i = 0; i < opts.length; i++) {
+            if (opts[i].value.indexOf(pkgName) === 0) { $('#oPackage').value = opts[i].value; break; }
+          }
+          $('#oTime').value = time || '';
+        }
+        if (!$('#oDate').value) $('#oDate').value = todayStr();
+        openModal('orderModal');
+      }
+      $$('.pkg-cta').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openOrderModal(btn.dataset.order, btn.dataset.price, btn.dataset.time);
+        });
+      });
+      $('#oDate').min = todayStr();
+      $('#orderForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var parts = $('#oPackage').value.split('|');
+        var pkg = parts[0], price = parts[1], defTime = parts[2];
+        var date = $('#oDate').value.trim();
+        var time = $('#oTime').value.trim() || defTime;
+        var place = $('#oPlace').value.trim();
+        var contact = $('#oContact').value.trim();
+        var note = $('#oNote').value.trim();
+        if (!date || !place || !contact) { toast('请填好日期、地点和联系方式'); return; }
+        if (!$('#oAgree').checked) { toast('请先阅读并勾选合规须知'); return; }
+        lastOrderText = [
+          '【悦伴一日陪 · 预约信息】',
+          '套餐：' + pkg + '（¥' + price + '）',
+          '服务日期：' + date,
+          '期望时段：' + time,
+          '所在区域/地点：' + place,
+          '联系方式：' + contact,
+          note ? '备注：' + note : '',
+          '————————————',
+          '预约需预付100元押金；见面后服务费扫给客服二号。',
+          '距离超10公里路费按陪陪实际花费结算；仅合法合规项目，禁止涉黄及违法乱纪。'
+        ].filter(Boolean).join('\n');
+        var orders = safeGet(STORE_ORDER, []);
+        orders.unshift({ id: Date.now(), pkg: pkg, price: price, date: date, text: lastOrderText });
+        safeSet(STORE_ORDER, orders.slice(0, 20));
+        $('#orderResultText').textContent = lastOrderText;
+        $('#orderForm').hidden = true;
+        $('#orderResultBox').hidden = false;
+        toast('预约信息已生成 ✅');
+      });
+      $('#copyOrderText').addEventListener('click', function () { copyText(lastOrderText, '下单信息已复制，去 QQ 发给客服吧'); });
+      $('#newOrderBtn').addEventListener('click', function () {
+        $('#orderForm').hidden = false;
+        $('#orderResultBox').hidden = true;
+        $('#oNote').value = '';
+        $('#oAgree').checked = false;
+      });
+      $('#qqOrderLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        copyText(lastOrderText, '下单信息已复制，正在打开 QQ');
+        setTimeout(function () { window.open(QQ_URL, '_blank', 'noopener'); }, 350);
+      });
+
+      /* ---------- 我的预约记录 ---------- */
+      function renderRecords() {
+        var orders = safeGet(STORE_ORDER, []);
+        var box = $('#recordsList');
+        if (!orders.length) {
+          box.innerHTML = '<div class="empty-state"><div>🎟️</div>还没有预约记录，挑个套餐开始吧～</div>';
+          return;
+        }
+        box.innerHTML = orders.map(function (o) {
+          return '<div class="record-item"><div class="record-top"><span>' + escapeHtml(o.pkg) + ' · ¥' + escapeHtml(o.price) + '</span>' +
+            '<button class="record-del" type="button" data-del="' + o.id + '">删除</button></div>' +
+            '<span style="color:var(--ink-muted)">' + escapeHtml(o.date) + '</span>' +
+            '<pre>' + escapeHtml(o.text) + '</pre>' +
+            '<div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" type="button" data-copy="' + o.id + '">复制信息</button>' +
+            '<a class="btn btn-primary btn-sm" href="' + QQ_URL + '" target="_blank" rel="noopener">发 QQ 客服</a></div></div>';
+        }).join('');
+        $$('[data-del]', box).forEach(function (b) {
+          b.addEventListener('click', function () {
+            safeSet(STORE_ORDER, safeGet(STORE_ORDER, []).filter(function (x) { return String(x.id) !== b.dataset.del; }));
+            renderRecords(); toast('已删除该记录');
+          });
+        });
+        $$('[data-copy]', box).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var found = safeGet(STORE_ORDER, []).filter(function (x) { return String(x.id) === b.dataset.copy; })[0];
+            if (found) copyText(found.text, '已复制预约信息');
+          });
+        });
+      }
+      $('#openRecords').addEventListener('click', function () { renderRecords(); openModal('recordsModal'); });
+
+      /* ---------- QQ 快捷咨询按钮 ---------- */
+      $$('[data-qq-text]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var msg = btn.dataset.qqText;
+          copyText(msg, '咨询内容已复制，正在打开 QQ');
+          setTimeout(function () { window.open(QQ_URL, '_blank', 'noopener'); }, 350);
+        });
+      });
+      $('#copyQQ').addEventListener('click', function () { copyText(QQ, '客服 QQ ' + QQ + ' 已复制'); });
+
+      /* ---------- 限时活动倒计时 ---------- */
+      var deadline = safeGet(STORE_DEADLINE, null);
+      if (!deadline || deadline < Date.now()) {
+        var d = new Date();
+        d.setDate(d.getDate() + 3);
+        deadline = d.getTime();
+        safeSet(STORE_DEADLINE, deadline);
+      }
+      function updateCountdown() {
+        var left = Math.max(0, deadline - Date.now());
+        var h = Math.floor(left / 3600000);
+        var m = Math.floor((left % 3600000) / 60000);
+        var s = Math.floor((left % 60000) / 1000);
+        $('#countdown').textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        if (left === 0) {
+          deadline = Date.now() + 3 * 86400000;
+          safeSet(STORE_DEADLINE, deadline);
+        }
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      $('#shareBtn').addEventListener('click', function () {
+        var share = '悦伴一日陪｜正规休闲陪伴，吃饭看电影牵手逛街，官方客服 QQ ' + QQ + '，欢迎来玩～';
+        copyText(share, '分享文案已复制，发给朋友吧');
+      });
+
+      /* ---------- 服务反馈 ---------- */
+      var BOARDS = {
+        companion: {
+          title: '写下对陪陪的评价',
+          sub: '你的真实反馈，会帮助更多人放心选择。',
+          wall: '陪陪反馈墙',
+          tags: ['准时赴约', '温柔贴心', '会聊天', '守规矩', '配合度高', '推荐']
+        },
+        customer: {
+          title: '写下对顾客的反馈',
+          sub: '礼貌守约的顾客，也值得被好好记一笔。',
+          wall: '顾客反馈墙',
+          tags: ['守时礼貌', '尊重陪陪', '沟通顺畅', '遵守约定', '安排周到', '推荐']
+        }
+      };
+      var SEED = {
+        companion: [
+          { name: '示例 · 阿泽', date: '2026-12-20', stars: 5, tags: ['准时赴约', '会聊天'], text: '（展示示例）按约定时间到，看电影和逛街都很配合，全程轻松自在，氛围很好。', demo: true },
+          { name: '示例 · 林先生', date: '2026-12-24', stars: 5, tags: ['温柔贴心', '守规矩'], text: '（展示示例）沟通很清楚，路线安排得妥妥当当，服务边界也讲得明白，体验不错。', demo: true }
+        ],
+        customer: [
+          { name: '示例 · 陪陪小悦', date: '2026-12-22', stars: 5, tags: ['守时礼貌', '遵守约定'], text: '（展示示例）顾客提前确认了行程，见面准时，沟通尊重，整个过程都很舒服。', demo: true }
+        ]
+      };
+      var board = 'companion';
+      var starsVal = 5;
+      var selectedTags = { companion: [], customer: [] };
+
+      function renderStars() {
+        $$('#stars .star-btn').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.val) <= starsVal); });
+        $('#starText').textContent = ['', '不太满意', '一般', '还不错', '很满意', '非常满意'][starsVal];
+      }
+      function renderTags() {
+        $('#tagPool').innerHTML = BOARDS[board].tags.map(function (t) {
+          var on = selectedTags[board].indexOf(t) !== -1;
+          return '<button class="tag-chip" type="button" data-tag="' + escapeHtml(t) + '" aria-pressed="' + on + '">' + escapeHtml(t) + '</button>';
+        }).join('');
+        $$('#tagPool .tag-chip').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var arr = selectedTags[board], t = b.dataset.tag;
+            var idx = arr.indexOf(t);
+            if (idx === -1) arr.push(t); else arr.splice(idx, 1);
+            renderTags();
+          });
+        });
+      }
+      function renderFeedback() {
+        var custom = safeGet(STORE_FB, {});
+        var list = (custom[board] || []).concat(SEED[board] || []);
+        $('#fbCount').textContent = list.length + ' 条';
+        if (!list.length) {
+          $('#fbList').innerHTML = '<div class="empty-state"><div>💌</div>还没有反馈，来写下第一条吧～</div>';
+          return;
+        }
+        $('#fbList').innerHTML = list.map(function (item) {
+          var starStr = '★'.repeat(item.stars) + '☆'.repeat(5 - item.stars);
+          var tags = (item.tags || []).map(function (t) { return '<span>' + escapeHtml(t) + '</span>'; }).join('');
+          return '<div class="fb-item"><div class="fb-item-top">' +
+            '<div class="fb-who"><span class="fb-avatar">' + escapeHtml(String(item.name || '客').charAt(0)) + '</span>' +
+            '<span>' + escapeHtml(item.name) + (item.demo ? '<span class="fb-demo">展示示例</span>' : '') + '</span></div>' +
+            '<div><span class="fb-stars" aria-label="' + item.stars + '星">' + starStr + '</span> <span class="fb-date">' + escapeHtml(item.date || '') + '</span></div></div>' +
+            (tags ? '<div class="fb-tags">' + tags + '</div>' : '') +
+            '<p class="fb-text">' + escapeHtml(item.text) + '</p></div>';
+        }).join('');
+      }
+      function setBoard(name) {
+        board = name;
+        $$('.fb-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.board === board)); });
+        $('#formTitle').textContent = BOARDS[board].title;
+        $('#formSub').textContent = BOARDS[board].sub;
+        $('#wallTitle').textContent = BOARDS[board].wall;
+        renderTags();
+        renderFeedback();
+      }
+      $$('.fb-tab').forEach(function (b) { b.addEventListener('click', function () { setBoard(b.dataset.board); }); });
+      $$('#stars .star-btn').forEach(function (b) {
+        b.addEventListener('click', function () { starsVal = Number(b.dataset.val); renderStars(); });
+      });
+      $('#feedbackForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = $('#fbName').value.trim();
+        var text = $('#fbText').value.trim();
+        if (!name || !text) { toast('请填写昵称和反馈内容'); return; }
+        if (!$('#fbConsent').checked) { toast('请先勾选内容确认'); return; }
+        var all = safeGet(STORE_FB, {});
+        if (!all[board]) all[board] = []
+        all[board].unshift({
+          name: name, date: $('#fbDate').value || todayStr(),
+          stars: starsVal, tags: selectedTags[board].slice(), text: text
+        });
+        all[board] = all[board].slice(0, 50);
+        safeSet(STORE_FB, all);
+        $('#feedbackForm').reset();
+        starsVal = 5; renderStars();
+        selectedTags[board] = []; renderTags();
+        renderFeedback();
+        toast('感谢反馈，已展示在留言墙 💌');
+      });
+      setBoard('companion');
+      renderStars();
+    })();
+  </script>
+</body>
+</html>
